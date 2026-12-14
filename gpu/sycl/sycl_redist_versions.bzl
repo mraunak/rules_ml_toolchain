@@ -73,9 +73,9 @@ REDIST_DICT = {
             "level-zero-1.28.6",
         ],
         "ubuntu_24.04_2026.2": [
-            "https://d3q76yfpnzmnjx.cloudfront.net/level-zero-1.28.6.tar.gz",
-            "61658892532486018206f74c8839152dfba27b863e5f4edfcba6d8478ac71ad3",
-            "level-zero-1.28.6",
+            "https://d3q76yfpnzmnjx.cloudfront.net/level-zero-1.36.0.tar.gz",
+            "4f53722ff0d674613bba10f72ac16cce647582e09eede9d3b16bfb49acec9d94",
+            "level-zero-1.36.0",
         ],
     },
     "zero_loader": {
@@ -99,9 +99,12 @@ REDIST_DICT = {
             "18c53a79a3aad7264410806f8277459f21485351870495996e3d7b2bf1f188fd",
             "",
         ],
+        # Level Zero loader 1.36 (libze1_1.36.0+u24.04 from the oneapi-src/level-zero v1.36.0
+        # release). Compute runtime 26.48+ needs it: with loader 1.28 the oneAPI 2026.2 UR v2
+        # adapter calls a NULL graph-capture entry point and segfaults on the first submit.
         "ubuntu_24.04_2026.2": [
-            "https://d3q76yfpnzmnjx.cloudfront.net/ze_loader_libs_1.28.tar.gz",
-            "18c53a79a3aad7264410806f8277459f21485351870495996e3d7b2bf1f188fd",
+            "https://d3q76yfpnzmnjx.cloudfront.net/ze_loader_libs_1.36.tar.gz",
+            "97953c154d237538e89b0acb94cfed82430a939cb7a0a9f118959fecd3c610b5",
             "",
         ],
     },
