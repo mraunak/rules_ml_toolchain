@@ -20,6 +20,15 @@
 # If the input is a regular object file (.o), it is included directly in the final archive.
 # If the input is an archive (.a), it is first unpacked, and its extracted object files are then added to the final archive. 
 
+# True if $1 is an ar archive (starts with the "!<arch>" magic). Checked directly instead of with
+# `file`, which minimal images may not have: with `file` missing the check silently returned false,
+# nested SYCL archives were stored unpacked and later links failed with undefined symbols.
+is_ar_archive() {
+    local magic=""
+    IFS= read -r -n 7 magic < "$1" 2>/dev/null
+    [[ "$magic" == '!<arch>' ]]
+}
+
 # Create a temporary directory
 tmp_dir="$(mktemp -d -t tmp.XXXXXXXXXX)"
 input_object_file=""
@@ -36,7 +45,7 @@ if [[ $# -eq 1 ]]; then
             read -r ar_flag
             read -r output_file
             while IFS= read -r input_file; do
-                if file "$input_file" | grep -q "current ar archive"; then
+                if is_ar_archive "$input_file"; then
                     ar x "$input_file" --output="$tmp_dir"
                 else
                     input_object_file="$input_object_file $input_file"
@@ -55,7 +64,7 @@ else
 
     ind=0
     for input_file in "$@"; do
-        if file "$input_file" | grep -q "current ar archive"; then
+        if is_ar_archive "$input_file"; then
             # To avoid overwriting files with the same name,
             # place the unpacked files in a new directory each time.
             mkdir -p "$tmp_dir/$ind"
